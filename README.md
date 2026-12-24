@@ -1,1 +1,1 @@
-# birinchi-loyiha
+Salom bu mening birinchi loyiham

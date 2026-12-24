@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<meta charset=“utf-8”>
+<meta name=“viewport” content=“width=device-width, initial-scale=1”>
+<meta name=“apple-mobile-web-app-capable” content=“yes”>
+<title>Kalkulyator</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0f172a;font-family:system-ui}
+  main{width:min(92vw,340px)}
+  #ekran{color:white;font-size:40px;text-align:right;padding:20px 8px;overflow-x:auto;white-space:nowrap}
+  #tugmalar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  button{font-size:24px;padding:18px 0;border:0;border-radius:14px;background:#1e293b;color:white}
+</style>
+<main>
+  <div id=“ekran”>0</div>
+  <div id=“tugmalar”></div>
+</main>
+<script>
+  let s = ‘’;
+  const ekran = document.getElementById(‘ekran’);
+  [‘C’,’⌫’,’%’,’÷’,’7’,’8’,’9’,’×’,’4’,’5’,’6’,’−’,’1’,’2’,’3’,’+’,’00’,’0’,’.’,’=‘].forEach(t => {
+    const b = document.createElement(‘button’);
+    b.textContent = t;
+    if (‘÷×−+=‘.includes(t)) b.style.background = ‘#2563eb’;
+    b.onclick = () => bos(t);
+    document.getElementById(‘tugmalar’).appendChild(b);
+  });
+  function bos(t){
+    if (t === ‘C’) s = ‘’;
+    else if (t === ‘⌫’) s = s.slice(0,-1);
+    else if (t === ‘=‘) {
+      try {
+        const n = Function(‘return ‘ + s.replace(/÷/g,’/‘).replace(/×/g,’*’).replace(/−/g,’- ‘).replace(/%/g,’/100’))();
+        s = Number.isFinite(n) ? String(+n.toFixed(10)).replace(‘-‘,’−’) : ‘’;
+      } catch { ekran.textContent = ‘Xato’; return; }
+    }
+    else s += t;
+    ekran.textContent = s || ‘0’;
+  }
+</script>

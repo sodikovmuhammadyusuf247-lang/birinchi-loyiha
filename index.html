@@ -1,3 +1,30 @@
 <meta charset=“utf-8”>
-<h1>Salom!</h1>
-<p>Bu mening birinchi saytim.</p>
+<meta name=“viewport” content=“width=device-width, initial-scale=1”>
+<title>Yangi yil 2027</title>
+<style>
+  body{background:#0b1026;color:white;text-align:center;font-family:sans-serif;padding-top:60px;overflow:hidden}
+  #vaqt{font-size:32px;color:gold;margin:30px}
+  button{padding:14px 28px;font-size:18px;border:0;border-radius:30px;background:crimson;color:white}
+  .qor{position:fixed;top:-30px;animation:tush linear infinite}
+  @keyframes tush{to{transform:translateY(110vh)}}
+</style>
+<h1>🎄 Yangi yilgacha 🎄</h1>
+<div id=“vaqt”></div>
+<button onclick=“document.getElementById(‘tabrik’).textContent=‘Yangi yilingiz muborak! 🎉’”>Sovg’ani och 🎁</button>
+<h2 id=“tabrik”></h2>
+<script>
+  function sana(){
+    let s = Math.max(0, Math.floor((new Date(2027,0,1) - new Date())/1000));
+    document.getElementById(‘vaqt’).textContent =
+      Math.floor(s/86400)+’ kun ‘+Math.floor(s%86400/3600)+’ soat ‘+Math.floor(s%3600/60)+’ daqiqa ‘+(s%60)+’ soniya’;
+  }
+  sana(); setInterval(sana,1000);
+  for(let i=0;i<50;i++){
+    let q=document.createElement(‘div’);
+    q.className=‘qor’; q.textContent=‘❄️’;
+    q.style.left=Math.random()*100+’vw’;
+    q.style.animationDuration=4+Math.random()*6+’s’;
+    q.style.animationDelay=-Math.random()*10+’s’;
+    document.body.appendChild(q);
+  }
+</script>

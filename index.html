@@ -1,30 +1,586 @@
-<meta charset=“utf-8”>
-<meta name=“viewport” content=“width=device-width, initial-scale=1”>
-<title>Yangi yil 2027</title>
-<style>
-  body{background:#0b1026;color:white;text-align:center;font-family:sans-serif;padding-top:60px;overflow:hidden}
-  #vaqt{font-size:32px;color:gold;margin:30px}
-  button{padding:14px 28px;font-size:18px;border:0;border-radius:30px;background:crimson;color:white}
-  .qor{position:fixed;top:-30px;animation:tush linear infinite}
-  @keyframes tush{to{transform:translateY(110vh)}}
-</style>
-<h1>🎄 Yangi yilgacha 🎄</h1>
-<div id=“vaqt”></div>
-<button onclick=“document.getElementById(‘tabrik’).textContent=‘Yangi yilingiz muborak! 🎉’”>Sovg’ani och 🎁</button>
-<h2 id=“tabrik”></h2>
-<script>
-  function sana(){
-    let s = Math.max(0, Math.floor((new Date(2027,0,1) - new Date())/1000));
-    document.getElementById(‘vaqt’).textContent =
-      Math.floor(s/86400)+’ kun ‘+Math.floor(s%86400/3600)+’ soat ‘+Math.floor(s%3600/60)+’ daqiqa ‘+(s%60)+’ soniya’;
-  }
-  sana(); setInterval(sana,1000);
-  for(let i=0;i<50;i++){
-    let q=document.createElement(‘div’);
-    q.className=‘qor’; q.textContent=‘❄️’;
-    q.style.left=Math.random()*100+’vw’;
-    q.style.animationDuration=4+Math.random()*6+’s’;
-    q.style.animationDelay=-Math.random()*10+’s’;
-    document.body.appendChild(q);
-  }
-</script>
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b35">
+  <meta name="description" content="YANGIKUN.UZ — O‘zbekiston va dunyodagi eng muhim xabarlar.">
+  <title>YANGIKUN.UZ — Kun yangiliklari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #101b35;
+      --navy-soft: #24324e;
+      --red: #e33442;
+      --muted: #798398;
+      --line: #e9ecf1;
+      --paper: #fff;
+      --wash: #f6f7f9;
+      --max: 1192px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--navy); background: var(--paper); font-family: "DM Sans", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .sample-bar { background: #fff6e7; color: #805817; text-align: center; padding: 8px 15px; font-size: 11px; font-weight: 600; letter-spacing: .02em; }
+    .topline { background: var(--navy); color: #d4d9e3; font-size: 11px; }
+    .topline-inner { height: 37px; display: flex; align-items: center; justify-content: space-between; }
+    .top-left, .top-right { display: flex; align-items: center; gap: 18px; }
+    .topline strong { color: white; font-weight: 600; }
+    .top-date { color: #aab3c2; }
+    .socials { display: flex; align-items: center; gap: 13px; color: #c7ced9; }
+    .socials a:hover { color: white; }
+    .masthead { background: white; }
+    .masthead-inner { min-height: 92px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; letter-spacing: -.075em; font: 800 29px/1 "Manrope", sans-serif; white-space: nowrap; }
+    .brand-mark { width: 34px; height: 34px; border-radius: 10px 10px 10px 3px; display: grid; place-items: center; background: var(--red); color: white; letter-spacing: -.04em; font-size: 17px; transform: rotate(-4deg); }
+    .brand-mark span { transform: rotate(4deg); }
+    .brand .dot { color: var(--red); }
+    .masthead-tagline { padding-left: 23px; border-left: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.55; margin-right: auto; }
+    .header-actions { display: flex; align-items: center; gap: 12px; }
+    .search-toggle, .menu-toggle { background: transparent; border: 1px solid var(--line); border-radius: 50%; height: 42px; width: 42px; display: grid; place-items: center; cursor: pointer; }
+    .search-toggle:hover, .menu-toggle:hover { border-color: #c7ced9; background: var(--wash); }
+    .search-toggle svg, .menu-toggle svg { width: 18px; height: 18px; }
+    .menu-toggle { display: none; }
+    .nav { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .nav-inner { min-height: 51px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .nav-links { display: flex; height: 51px; align-items: stretch; gap: 34px; }
+    .nav-links a { position: relative; display: flex; align-items: center; color: #48536a; font-size: 13px; font-weight: 600; white-space: nowrap; transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--red); }
+    .nav-links a.active::after { position: absolute; content: ""; height: 2px; background: var(--red); left: 0; right: 0; bottom: -1px; }
+    .live-label { display: flex; align-items: center; gap: 8px; color: #737e91; font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px #fdebed; }
+    .search-panel { display: none; border-bottom: 1px solid var(--line); background: #fbfbfc; }
+    .search-panel.open { display: block; }
+    .search-inner { padding: 17px 0; display: flex; align-items: center; gap: 12px; }
+    .search-inner input { flex: 1; border: 0; outline: 0; background: transparent; color: var(--navy); font-size: 15px; min-width: 0; }
+    .search-inner input::placeholder { color: #98a0ae; }
+    .search-close { border: 0; background: transparent; cursor: pointer; color: var(--muted); }
+    .ticker { margin-top: 25px; min-height: 44px; border: 1px solid var(--line); border-radius: 4px; display: flex; align-items: center; overflow: hidden; }
+    .ticker-label { align-self: stretch; display: flex; align-items: center; background: var(--red); color: white; padding: 0 15px; font-size: 10px; font-weight: 800; letter-spacing: .09em; }
+    .ticker-text { padding: 0 15px; color: #3f4a60; font-size: 12px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ticker-text a:hover { color: var(--red); }
+    .ticker-time { margin-left: auto; padding: 0 15px; color: #929aaa; font-size: 10px; white-space: nowrap; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(265px, .85fr); gap: 25px; padding-top: 25px; }
+    .hero-card { min-height: 435px; position: relative; border-radius: 5px; overflow: hidden; background: #172742; isolation: isolate; }
+    .hero-card::after { position: absolute; z-index: -1; inset: 0; content: ""; background: linear-gradient(180deg, rgba(11,21,40,.06) 15%, rgba(11,21,40,.18) 43%, rgba(11,21,40,.9) 100%); }
+    .hero-image { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+    .hero-card:hover .hero-image { transform: scale(1.025); }
+    .hero-content { position: absolute; left: 32px; right: 32px; bottom: 29px; color: white; }
+    .category { display: inline-flex; align-items: center; gap: 7px; color: var(--red); text-transform: uppercase; font-size: 10px; font-weight: 800; letter-spacing: .075em; }
+    .category::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: currentColor; }
+    .hero-card .category { color: #ff7b83; }
+    .hero-title { max-width: 690px; margin: 12px 0 13px; font: 800 clamp(27px, 3.2vw, 39px)/1.15 "Manrope", sans-serif; letter-spacing: -.045em; }
+    .hero-summary { max-width: 580px; margin: 0 0 20px; color: #e0e5ec; font-size: 13px; line-height: 1.7; }
+    .byline { display: flex; align-items: center; gap: 12px; color: #d3d9e1; font-size: 11px; }
+    .byline .separator { opacity: .45; }
+    .hero-side { display: flex; flex-direction: column; }
+    .section-kicker { margin: 0; display: flex; align-items: center; gap: 10px; text-transform: uppercase; font-size: 11px; font-weight: 800; letter-spacing: .08em; }
+    .section-kicker::before { content: ""; width: 3px; height: 16px; border-radius: 2px; background: var(--red); }
+    .hero-side .section-kicker { padding: 2px 0 11px; }
+    .side-story { display: grid; grid-template-columns: 104px 1fr; gap: 14px; padding: 15px 0; border-top: 1px solid var(--line); min-height: 113px; }
+    .side-story img { width: 104px; height: 82px; border-radius: 3px; object-fit: cover; background: var(--wash); }
+    .side-story .category { font-size: 9px; }
+    .side-story h3 { margin: 6px 0 7px; font: 700 13px/1.4 "Manrope", sans-serif; letter-spacing: -.02em; }
+    .side-story a:hover h3 { color: var(--red); }
+    .side-story time { color: #969eab; font-size: 10px; }
+    .sample-note { margin-top: auto; color: #8b94a3; font-size: 10px; line-height: 1.5; padding-top: 7px; }
+    .content-grid { display: grid; grid-template-columns: minmax(0, 1fr) 285px; gap: 38px; padding-top: 56px; padding-bottom: 66px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 20px; }
+    .section-heading h2 { margin: 0; font: 800 20px/1.2 "Manrope", sans-serif; letter-spacing: -.04em; }
+    .section-heading .section-kicker { margin-bottom: 8px; }
+    .view-all { color: var(--red); font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .view-all:hover { text-decoration: underline; }
+    .news-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 27px 20px; }
+    .news-card { min-width: 0; }
+    .card-image-link { position: relative; display: block; overflow: hidden; border-radius: 4px; background: var(--wash); aspect-ratio: 1.78; }
+    .card-image-link img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+    .news-card:hover .card-image-link img { transform: scale(1.04); }
+    .card-image-link .image-tag { position: absolute; left: 11px; bottom: 11px; background: white; color: var(--red); padding: 6px 8px; font-size: 9px; font-weight: 800; border-radius: 2px; text-transform: uppercase; letter-spacing: .05em; }
+    .card-meta { margin-top: 13px; display: flex; gap: 10px; align-items: center; color: #9aa1ad; font-size: 10px; }
+    .card-meta .category { font-size: 9px; }
+    .card-meta .category::before { width: 5px; height: 5px; }
+    .news-card h3 { margin: 8px 0 7px; font: 700 16px/1.42 "Manrope", sans-serif; letter-spacing: -.03em; }
+    .news-card h3 a:hover { color: var(--red); }
+    .news-card p { margin: 0; color: #788294; font-size: 11px; line-height: 1.65; }
+    .load-more { display: block; margin: 30px auto 0; padding: 11px 20px; border: 1px solid #dce1e8; background: white; border-radius: 3px; cursor: pointer; color: #455168; font-size: 11px; font-weight: 700; transition: .2s; }
+    .load-more:hover { background: var(--navy); border-color: var(--navy); color: white; }
+    .sidebar { min-width: 0; }
+    .sidebar-block { margin-bottom: 33px; }
+    .sidebar-title { margin: 0 0 17px; padding-bottom: 12px; border-bottom: 1px solid var(--line); font: 800 14px/1.3 "Manrope", sans-serif; letter-spacing: -.02em; }
+    .popular-list { counter-reset: popular; }
+    .popular-item { counter-increment: popular; position: relative; display: grid; grid-template-columns: 33px 1fr; gap: 11px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+    .popular-item::before { content: "0" counter(popular); color: #d7dbe2; font: 800 20px/1 "Manrope", sans-serif; }
+    .popular-item h3 { margin: 0 0 7px; font: 700 12px/1.45 "Manrope", sans-serif; }
+    .popular-item a:hover h3 { color: var(--red); }
+    .popular-item time { color: #9aa1ad; font-size: 10px; }
+    .newsletter { padding: 20px; border-radius: 4px; background: var(--navy); color: white; }
+    .newsletter .newsletter-icon { display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 15px; border-radius: 50%; background: rgba(255,255,255,.1); }
+    .newsletter h3 { margin: 0 0 8px; font: 800 16px/1.3 "Manrope", sans-serif; }
+    .newsletter p { margin: 0 0 16px; color: #c1c9d6; font-size: 11px; line-height: 1.55; }
+    .newsletter form { display: flex; gap: 6px; }
+    .newsletter input { width: 0; min-width: 0; flex: 1; border: 0; border-radius: 3px; padding: 10px; font-size: 10px; outline: 0; }
+    .newsletter button { border: 0; border-radius: 3px; padding: 0 11px; background: var(--red); color: white; cursor: pointer; font-size: 10px; font-weight: 700; }
+    .newsletter button:hover { background: #c92735; }
+    .newsletter-status { min-height: 14px; margin-top: 9px; color: #ffd8db; font-size: 10px; }
+    .empty-state { grid-column: 1/-1; padding: 50px 15px; text-align: center; color: var(--muted); }
+    .empty-state h3 { color: var(--navy); font: 700 16px "Manrope", sans-serif; }
+    .article-view { display: none; padding: 37px 0 70px; }
+    .article-view.visible { display: block; }
+    .article-breadcrumb { margin-bottom: 25px; color: #929aaa; font-size: 11px; }
+    .article-breadcrumb a { color: var(--navy-soft); }
+    .article-breadcrumb a:hover { color: var(--red); }
+    .article-layout { display: grid; grid-template-columns: minmax(0, 780px) minmax(220px, 1fr); gap: 42px; }
+    .article-header h1 { margin: 12px 0 15px; font: 800 clamp(29px, 4.1vw, 48px)/1.16 "Manrope", sans-serif; letter-spacing: -.05em; }
+    .article-lead { margin: 0 0 20px; color: #616d82; font-size: 17px; line-height: 1.65; }
+    .article-byline { display: flex; align-items: center; gap: 11px; margin-bottom: 24px; color: #8992a1; font-size: 11px; }
+    .author-avatar { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 50%; background: #edf0f5; color: var(--navy); font-size: 11px; font-weight: 800; }
+    .article-cover { width: 100%; max-height: 480px; aspect-ratio: 1.75; object-fit: cover; border-radius: 4px; background: var(--wash); }
+    .article-copy { max-width: 690px; margin: 24px auto 0; color: #344158; font-size: 15px; line-height: 1.9; }
+    .article-copy p { margin: 0 0 19px; }
+    .sample-disclaimer { margin-top: 27px; padding: 12px 14px; border-left: 3px solid #e5b352; background: #fff9ed; color: #775c2d; font-size: 11px; line-height: 1.6; }
+    .article-aside { border-left: 1px solid var(--line); padding-left: 22px; }
+    .article-aside .sidebar-title { margin-top: 0; }
+    .back-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 25px; color: var(--red); font-size: 11px; font-weight: 700; }
+    .back-link:hover { text-decoration: underline; }
+    .footer { background: #101b35; color: white; }
+    .footer-main { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.25fr; gap: 35px; padding-top: 43px; padding-bottom: 37px; }
+    .footer .brand { font-size: 22px; }
+    .footer .brand-mark { width: 28px; height: 28px; font-size: 14px; border-radius: 8px 8px 8px 2px; }
+    .footer .brand .dot { color: #fa6771; }
+    .footer-desc { max-width: 270px; color: #aeb8c8; font-size: 11px; line-height: 1.7; margin: 16px 0 0; }
+    .footer h3 { margin: 2px 0 15px; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+    .footer-links { display: grid; gap: 10px; color: #b8c1cf; font-size: 11px; }
+    .footer-links a:hover { color: white; }
+    .footer-sample { margin-top: 14px; color: #edc777; font-size: 10px; line-height: 1.6; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.12); color: #929eb0; font-size: 10px; }
+    .footer-bottom-inner { min-height: 47px; display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+    .footer-social { display: flex; gap: 16px; }
+    .mobile-nav-backdrop { display: none; }
+    @media (max-width: 900px) {
+      .wrap { width: min(var(--max), calc(100% - 36px)); }
+      .nav-links { gap: 22px; }
+      .hero-grid { grid-template-columns: minmax(0, 1.5fr) minmax(240px, .85fr); gap: 19px; }
+      .hero-card { min-height: 405px; }
+      .hero-content { left: 24px; right: 24px; bottom: 24px; }
+      .content-grid { grid-template-columns: minmax(0, 1fr) 250px; gap: 25px; }
+      .footer-main { gap: 25px; }
+    }
+    @media (max-width: 700px) {
+      .wrap { width: calc(100% - 32px); }
+      .topline-inner { height: 34px; }
+      .top-right, .masthead-tagline, .live-label { display: none; }
+      .masthead-inner { min-height: 72px; }
+      .brand { font-size: 25px; }
+      .brand-mark { width: 30px; height: 30px; font-size: 15px; border-radius: 9px 9px 9px 3px; }
+      .menu-toggle { display: grid; }
+      .nav { border-bottom: 0; }
+      .nav-inner { width: 100%; min-height: 0; }
+      .nav-links { display: none; position: absolute; z-index: 10; top: 0; left: 0; width: min(310px, 84vw); height: 100vh; padding: 80px 25px 30px; flex-direction: column; align-items: stretch; gap: 0; background: white; box-shadow: 10px 0 30px rgba(16,27,53,.12); }
+      .nav-links.open { display: flex; }
+      .nav-links a { min-height: 50px; border-bottom: 1px solid var(--line); }
+      .nav-links a.active::after { top: 14px; bottom: 14px; left: -12px; right: auto; width: 2px; height: auto; }
+      .mobile-nav-backdrop.open { display: block; position: fixed; z-index: 9; inset: 0; background: rgba(16,27,53,.45); }
+      .ticker { margin-top: 16px; min-height: 40px; }
+      .ticker-label { padding: 0 11px; font-size: 9px; }
+      .ticker-text { padding: 0 10px; font-size: 10px; }
+      .ticker-time { display: none; }
+      .hero-grid { grid-template-columns: 1fr; padding-top: 16px; gap: 20px; }
+      .hero-card { min-height: 430px; }
+      .hero-content { left: 20px; right: 20px; bottom: 21px; }
+      .hero-title { font-size: clamp(27px, 7vw, 35px); }
+      .hero-summary { font-size: 12px; margin-bottom: 15px; }
+      .hero-side { display: grid; grid-template-columns: 1fr 1fr; column-gap: 15px; }
+      .hero-side .section-kicker { grid-column: 1/-1; }
+      .side-story { grid-template-columns: 82px 1fr; gap: 10px; }
+      .side-story img { width: 82px; height: 68px; }
+      .side-story h3 { font-size: 11px; }
+      .side-story:nth-of-type(4) { display: none; }
+      .sample-note { grid-column: 1/-1; }
+      .content-grid { grid-template-columns: 1fr; padding-top: 39px; padding-bottom: 45px; gap: 35px; }
+      .news-grid { gap: 23px 14px; }
+      .news-card h3 { font-size: 13px; }
+      .news-card p { display: none; }
+      .card-meta { flex-wrap: wrap; gap: 5px 8px; }
+      .sidebar { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      .sidebar-block { margin-bottom: 0; }
+      .newsletter { align-self: start; }
+      .popular-item { grid-template-columns: 27px 1fr; gap: 7px; }
+      .popular-item::before { font-size: 17px; }
+      .popular-item h3 { font-size: 10px; }
+      .article-view { padding: 24px 0 48px; }
+      .article-layout { grid-template-columns: 1fr; gap: 30px; }
+      .article-aside { border-left: 0; padding-left: 0; }
+      .article-header h1 { font-size: 32px; }
+      .article-lead { font-size: 15px; }
+      .article-copy { font-size: 14px; line-height: 1.8; }
+      .footer-main { grid-template-columns: 1fr 1fr; gap: 28px 20px; padding-top: 33px; }
+      .footer-main > div:first-child { grid-column: 1/-1; }
+      .footer-bottom-inner { padding: 13px 0; align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 420px) {
+      .wrap { width: calc(100% - 26px); }
+      .sample-bar { font-size: 10px; }
+      .top-left { gap: 9px; font-size: 10px; }
+      .brand { font-size: 22px; gap: 8px; }
+      .header-actions { gap: 8px; }
+      .search-toggle, .menu-toggle { width: 38px; height: 38px; }
+      .hero-card { min-height: 400px; }
+      .hero-title { font-size: 27px; }
+      .hero-summary { font-size: 11px; }
+      .byline { font-size: 10px; }
+      .hero-side { grid-template-columns: 1fr; }
+      .side-story:nth-of-type(4) { display: grid; }
+      .news-grid { grid-template-columns: 1fr; gap: 22px; }
+      .news-card h3 { font-size: 15px; }
+      .news-card p { display: block; }
+      .sidebar { grid-template-columns: 1fr; }
+      .article-header h1 { font-size: 29px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sample-bar">NAMUNA SAYT · Barcha xabarlar tanishish uchun yaratilgan demo kontent</div>
+  <div class="topline">
+    <div class="wrap topline-inner">
+      <div class="top-left"><strong>YANGILIKLAR OQIMI</strong><span class="top-date" id="today-date"></span></div>
+      <div class="top-right"><span>Bizni kuzating</span><div class="socials"><a href="#footer" aria-label="Telegram">tg</a><a href="#footer" aria-label="Instagram">ig</a><a href="#footer" aria-label="YouTube">yt</a></div></div>
+    </div>
+  </div>
+  <header>
+    <div class="wrap masthead-inner">
+      <a class="brand" href="#" aria-label="YANGIKUN.UZ bosh sahifa"><span class="brand-mark"><span>Y</span></span><span>YANGIKUN<span class="dot">.UZ</span></span></a>
+      <div class="masthead-tagline">Bugunning eng muhim<br>yangiliklari — bir joyda</div>
+      <div class="header-actions">
+        <button class="search-toggle" id="search-toggle" type="button" aria-label="Qidiruvni ochish" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menyuni ochish" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Asosiy navigatsiya">
+      <div class="wrap nav-inner">
+        <div class="nav-links" id="nav-links">
+          <a href="#" data-category="Barchasi" class="active">Bosh sahifa</a>
+          <a href="#kategoriya/O‘zbekiston" data-category="O‘zbekiston">O‘zbekiston</a>
+          <a href="#kategoriya/Dunyo" data-category="Dunyo">Dunyo</a>
+          <a href="#kategoriya/Sport" data-category="Sport">Sport</a>
+          <a href="#kategoriya/Texnologiya" data-category="Texnologiya">Texnologiya</a>
+          <a href="#kategoriya/Iqtisodiyot" data-category="Iqtisodiyot">Iqtisodiyot</a>
+        </div>
+        <div class="live-label"><span class="live-dot"></span> SO‘NGGI XABARLAR</div>
+      </div>
+    </nav>
+    <div class="mobile-nav-backdrop" id="nav-backdrop"></div>
+    <div class="search-panel" id="search-panel">
+      <div class="wrap search-inner">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#929aaa" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+        <input id="search-input" type="search" placeholder="Yangiliklar ichidan qidiring..." aria-label="Yangiliklarni qidirish">
+        <button class="search-close" id="search-close" type="button">Yopish</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home-view">
+    <div class="wrap">
+      <div class="ticker"><span class="ticker-label">SO‘NGGI</span><div class="ticker-text"><a href="#maqola/toshkent-yashil-shahar">Toshkentda yangi yashil hududlar va jamoat bog‘lari loyihasi taqdim etildi</a></div><span class="ticker-time">12:40</span></div>
+      <section class="hero-grid" aria-label="Asosiy yangiliklar">
+        <article class="hero-card" id="hero-card">
+          <img class="hero-image" src="https://images.unsplash.com/photo-1582653291997-079a1c04e5a1?auto=format&amp;fit=crop&amp;w=1500&amp;q=85" alt="Toshkent shahrining zamonaviy binolari">
+          <div class="hero-content">
+            <span class="category">O‘zbekiston</span>
+            <h1 class="hero-title"><a href="#maqola/toshkent-yashil-shahar">Toshkent kelajagi: shahar markazida yangi yashil hududlar barpo etiladi</a></h1>
+            <p class="hero-summary">Poytaxtda aholi uchun qulay jamoat makonlari yaratish va shahar muhitini yanada yaxshilashga qaratilgan yangi loyiha taqdim etildi.</p>
+            <div class="byline"><span>Shahnoza Karimova</span><span class="separator">•</span><time datetime="2025-12-12">12-dekabr, 2025</time><span class="separator">•</span><span>5 daqiqa</span></div>
+          </div>
+        </article>
+        <aside class="hero-side">
+          <h2 class="section-kicker">Kun mavzulari</h2>
+          <div id="top-stories"></div>
+          <p class="sample-note">Rasmlar Unsplash’dan. Xabarlar va raqamlar — demo mazmun.</p>
+        </aside>
+      </section>
+      <section class="content-grid">
+        <div class="latest">
+          <div class="section-heading"><div><span class="section-kicker">Tahririyat tanlovi</span><h2 id="latest-title">So‘nggi yangiliklar</h2></div><a class="view-all" href="#barchasi">Barchasini ko‘rish&nbsp; →</a></div>
+          <div class="news-grid" id="news-grid" aria-live="polite"></div>
+          <button class="load-more" id="load-more" type="button">Yana yangiliklar</button>
+        </div>
+        <aside class="sidebar">
+          <section class="sidebar-block">
+            <h2 class="sidebar-title">Ko‘p o‘qilgan</h2>
+            <div class="popular-list" id="popular-list"></div>
+          </section>
+          <section class="newsletter">
+            <div class="newsletter-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6"><path d="M4 6h16v12H4z"></path><path d="m4 7 8 6 8-6"></path></svg>
+            </div>
+            <h3>Kun xabarlari — pochtangizda</h3>
+            <p>Eng muhim yangiliklar sarhisobini haftada bir marta oling.</p>
+            <form id="newsletter-form"><input id="newsletter-email" type="email" placeholder="Email manzilingiz" aria-label="Email manzilingiz" required><button type="submit">Obuna</button></form>
+            <div class="newsletter-status" id="newsletter-status" aria-live="polite"></div>
+          </section>
+        </aside>
+      </section>
+    </div>
+  </main>
+
+  <main class="article-view" id="article-view">
+    <div class="wrap" id="article-container"></div>
+  </main>
+
+  <footer class="footer" id="footer">
+    <div class="wrap footer-main">
+      <div>
+        <a class="brand" href="#" aria-label="YANGIKUN.UZ bosh sahifa"><span class="brand-mark"><span>Y</span></span><span>YANGIKUN<span class="dot">.UZ</span></span></a>
+        <p class="footer-desc">O‘zbekiston va dunyodagi muhim voqealar haqida tezkor, xolis va ishonchli ma’lumotlar.</p>
+        <p class="footer-sample">Demo loyiha. Saytdagi maqolalar va yangiliklar namuna sifatida yozilgan.</p>
+      </div>
+      <div><h3>Bo‘limlar</h3><div class="footer-links"><a href="#kategoriya/O‘zbekiston">O‘zbekiston</a><a href="#kategoriya/Dunyo">Dunyo</a><a href="#kategoriya/Sport">Sport</a><a href="#kategoriya/Texnologiya">Texnologiya</a></div></div>
+      <div><h3>YANGIKUN.UZ</h3><div class="footer-links"><a href="#haqida">Biz haqimizda</a><a href="#aloqa">Aloqa</a><a href="#reklama">Reklama</a><a href="#maxfiylik">Maxfiylik siyosati</a></div></div>
+      <div><h3>Biz bilan aloqada</h3><div class="footer-links"><a href="mailto:info@yangikun.uz">info@yangikun.uz</a><a href="#footer">Telegram kanalimiz</a><a href="#footer">Instagram sahifamiz</a></div><p class="footer-desc">Yangilik va takliflaringizni bizga yuboring.</p></div>
+    </div>
+    <div class="footer-bottom"><div class="wrap footer-bottom-inner"><span>© 2025 YANGIKUN.UZ. Barcha huquqlar himoyalangan.</span><div class="footer-social"><a href="#footer">Telegram</a><a href="#footer">Instagram</a><a href="#footer">YouTube</a></div></div></div>
+  </footer>
+  <script>
+    const articles = [
+      {
+        id: "toshkent-yashil-shahar", category: "O‘zbekiston", date: "12-dekabr, 2025", isoDate: "2025-12-12", time: "12:40", read: "5 daqiqa",
+        title: "Toshkent kelajagi: shahar markazida yangi yashil hududlar barpo etiladi",
+        summary: "Poytaxtda aholi uchun qulay jamoat makonlari yaratish va shahar muhitini yanada yaxshilashga qaratilgan yangi loyiha taqdim etildi.",
+        image: "photo-1582653291997-079a1c04e5a1", alt: "Toshkent shahrining zamonaviy binolari", author: "Shahnoza Karimova",
+        paragraphs: [
+          "Poytaxtni obodonlashtirishga qaratilgan yangi konsepsiya doirasida shahar markazida yashil hududlar va piyodalar uchun qulay jamoat makonlarini tashkil etish rejalashtirilmoqda. Loyiha shahar infratuzilmasini zamonaviy talablar asosida rivojlantirishni ko‘zda tutadi.",
+          "Tashabbus mualliflarining fikricha, yangi sayilgohlar aholining dam olishi, ochiq havoda vaqt o‘tkazishi va shahar hayotida faol ishtirok etishi uchun imkoniyat yaratadi. Hududlarda ko‘kalamzorlashtirish, yoritish hamda qulay yo‘laklarga alohida e’tibor qaratiladi.",
+          "Loyiha bosqichma-bosqich amalga oshirilishi kutilmoqda. Yakuniy rejalar va ishlarning boshlanish sanasi bo‘yicha qo‘shimcha ma’lumotlar keyinroq e’lon qilinadi."
+        ]
+      },
+      {
+        id: "yoshlar-olimpiada", category: "Sport", date: "12-dekabr, 2025", isoDate: "2025-12-12", time: "11:25", read: "4 daqiqa",
+        title: "O‘zbekiston yosh sportchilari xalqaro musobaqaga tayyorgarlikni boshladi",
+        summary: "Yoshlar terma jamoasi yangi mavsum oldidan o‘quv-mashg‘ulot yig‘inida ishtirok etmoqda.",
+        image: "photo-1461896836934-ffe607ba8211", alt: "Yugurish yo‘lagida mashq qilayotgan sportchi", author: "Javohir Ergashev",
+        paragraphs: [
+          "O‘zbekistonning yosh sportchilari navbatdagi xalqaro musobaqalar mavsumiga tayyorgarlikni boshladi. Yig‘in davomida jismoniy tayyorgarlik bilan birga texnik mahoratni oshirishga ham e’tibor qaratilmoqda.",
+          "Murabbiylar tarkibi mashg‘ulotlar dasturini sportchilarning individual ko‘rsatkichlariga moslab tuzdi. Jamoa a’zolari o‘z oldiga yuqori natijalar qayd etish va tajriba to‘plash vazifasini qo‘ygan.",
+          "Musobaqalar taqvimi va jamoa tarkibi yuzasidan qo‘shimcha ma’lumotlar rasmiy e’lon qilingach taqdim etiladi."
+        ]
+      },
+      {
+        id: "suniy-intellekt-talim", category: "Texnologiya", date: "12-dekabr, 2025", isoDate: "2025-12-12", time: "10:10", read: "6 daqiqa",
+        title: "Ta’limda sun’iy intellekt: yangi imkoniyatlar va muhim savollar",
+        summary: "Mutaxassislar raqamli vositalar o‘qituvchi va o‘quvchilar uchun qanday yordam berishi mumkinligini muhokama qildi.",
+        image: "photo-1522071820081-009f0129c71c", alt: "Birgalikda ishlayotgan yosh mutaxassislar", author: "Madina Islomova",
+        paragraphs: [
+          "Ta’lim jarayonida sun’iy intellekt vositalaridan foydalanish imkoniyatlari tobora kengaymoqda. Bu texnologiyalar o‘quv materiallarini moslashtirish, ma’lumot izlash va kundalik vazifalarni tezroq bajarishda yordam berishi mumkin.",
+          "Mutaxassislar texnologiyani ta’lim sifatini yaxshilovchi vosita sifatida ko‘rish, biroq undan foydalanishda tanqidiy fikrlash va ma’lumotlar xavfsizligini unutmaslik kerakligini ta’kidlaydi.",
+          "Maktab va oliy ta’lim muassasalarida raqamli savodxonlikni rivojlantirish ushbu yo‘nalishdagi muhim vazifalardan biri bo‘lib qolmoqda."
+        ]
+      },
+      {
+        id: "savdo-iqtisodiyot", category: "Iqtisodiyot", date: "11-dekabr, 2025", isoDate: "2025-12-11", time: "18:05", read: "4 daqiqa",
+        title: "Hududiy tadbirkorlik loyihalari uchun yangi imkoniyatlar taqdim etildi",
+        summary: "Kichik biznes vakillari uchun maslahat va qo‘llab-quvvatlash dasturining yangi bosqichi yo‘lga qo‘yilishi rejalashtirilmoqda.",
+        image: "photo-1486406146926-c627a92ad1ab", alt: "Shahar markazidagi zamonaviy biznes binolari", author: "Azizbek Rahimov",
+        paragraphs: [
+          "Hududlarda faoliyat yuritayotgan tadbirkorlar uchun yangi maslahat va qo‘llab-quvvatlash tashabbusi taqdim etildi. Dastur ish boshlayotgan biznes vakillariga zarur ma’lumot va amaliy ko‘nikmalarni yetkazishni maqsad qilgan.",
+          "Tashabbus doirasida biznes rejalashtirish, bozorga chiqish va moliyaviy savodxonlik bo‘yicha uchrashuvlar tashkil etilishi ko‘zda tutilgan. Ishtirokchilar o‘z loyihalarini mutaxassislarga taqdim etish imkoniga ega bo‘ladi.",
+          "Dastur shartlari va ro‘yxatdan o‘tish sanalari tashkilotchilar tomonidan keyinroq e’lon qilinadi."
+        ]
+      },
+      {
+        id: "dunyo-yashil-energiya", category: "Dunyo", date: "11-dekabr, 2025", isoDate: "2025-12-11", time: "16:30", read: "5 daqiqa",
+        title: "Yashil energetikaga o‘tish: xalqaro hamkorlikda yangi bosqich",
+        summary: "Bir qator mamlakatlar qayta tiklanuvchi energiya bo‘yicha tajriba almashish dasturini muhokama qilmoqda.",
+        image: "photo-1473341304170-971dccb5ac1e", alt: "Quyosh botishida shamol elektr stansiyasi", author: "Dilshod Sattorov",
+        paragraphs: [
+          "Qayta tiklanuvchi energiya manbalarini rivojlantirish xalqaro kun tartibining muhim mavzularidan biri bo‘lib qolmoqda. Yangi hamkorlik tashabbusi texnologiyalar va amaliy tajriba almashishni tezlashtirishga qaratilgan.",
+          "Ishtirokchilar quyosh va shamol energetikasi infratuzilmasini rivojlantirish, energiya samaradorligini oshirish hamda soha uchun malakali kadrlar tayyorlash masalalarini ko‘rib chiqmoqda.",
+          "Muhokamalar yakunida hamkorlikning ustuvor yo‘nalishlari bo‘yicha umumiy tavsiyalar ishlab chiqilishi kutilmoqda."
+        ]
+      },
+      {
+        id: "kitobxonlik-maktab", category: "O‘zbekiston", date: "11-dekabr, 2025", isoDate: "2025-12-11", time: "14:20", read: "3 daqiqa",
+        title: "Maktablarda kitobxonlikni targ‘ib qiluvchi yangi loyiha boshlandi",
+        summary: "Tashabbus o‘quvchilarning mutolaa madaniyatini oshirish va mahalliy kutubxonalarni qo‘llab-quvvatlashga qaratilgan.",
+        image: "photo-1507842217343-583bb7270b66", alt: "Kitob javonlari bilan to‘la kutubxona", author: "Mohira Tursunova",
+        paragraphs: [
+          "Maktab o‘quvchilari orasida kitobxonlikni targ‘ib qilishga qaratilgan yangi tashabbus ish boshladi. Loyiha doirasida uchrashuvlar, kitob muhokamalari va ijodiy mashg‘ulotlar o‘tkazilishi rejalashtirilgan.",
+          "Tashkilotchilar o‘quvchilarni zamonaviy va mumtoz adabiyot bilan tanishtirish, shuningdek, maktab kutubxonalarining imkoniyatlarini kengaytirishni maqsad qilgan.",
+          "Dasturga qo‘shilish tartibi ta’lim muassasalari orqali e’lon qilinadi."
+        ]
+      },
+      {
+        id: "raqamli-sayohat", category: "Texnologiya", date: "10-dekabr, 2025", isoDate: "2025-12-10", time: "13:00", read: "4 daqiqa",
+        title: "Sayyohlar uchun mamlakat bo‘ylab raqamli yo‘riqnoma ishlab chiqilmoqda",
+        summary: "Yangi platforma tarixiy maskanlar va mahalliy xizmatlar haqidagi ma’lumotlarni bir joyga jamlaydi.",
+        image: "photo-1524492412937-b28074a5d7da", alt: "Tarixiy obida va uning me’moriy bezaklari", author: "Nigora Abdullayeva",
+        paragraphs: [
+          "Sayyohlar uchun mo‘ljallangan raqamli yo‘riqnoma mamlakatning diqqatga sazovor joylari haqida qulay ma’lumot berishni maqsad qilgan. Platformada manzillar, tarixiy ma’lumotlar va foydali tavsiyalarni jamlash rejalashtirilmoqda.",
+          "Loyiha jamoasi hududlar bo‘yicha materiallarni tayyorlash va xizmat ko‘rsatuvchi tashkilotlar bilan hamkorlik qilish ustida ishlamoqda.",
+          "Platformaning sinov talqini va ishga tushirish sanasi haqida ma’lumot berilishi kutilmoqda."
+        ]
+      },
+      {
+        id: "futbol-maydoni", category: "Sport", date: "10-dekabr, 2025", isoDate: "2025-12-10", time: "09:45", read: "3 daqiqa",
+        title: "Mahallalarda yangi sport maydonchalari foydalanishga topshiriladi",
+        summary: "Ochiq sport hududlari bolalar va yoshlarning muntazam mashg‘ulotlari uchun sharoit yaratadi.",
+        image: "photo-1521412644187-c49fa049e84d", alt: "Futbol maydonida to‘p bilan mashq", author: "Javohir Ergashev",
+        paragraphs: [
+          "Bir nechta mahallada yoshlar va bolalar uchun ochiq sport maydonchalarini tashkil etish ishlari yakunlanmoqda. Hududlarda xavfsiz qoplama, yoritish va mashg‘ulotlar uchun zarur anjomlar bo‘lishi ko‘zda tutilgan.",
+          "Mahalla vakillari yangi maydonlar bo‘sh vaqtni mazmunli tashkil etish va ommaviy sport bilan shug‘ullanishga qiziqishni oshirishiga umid bildirmoqda.",
+          "Maydonchalardan foydalanish jadvali mahalliy mas’ullar tomonidan belgilanadi."
+        ]
+      }
+    ];
+    const imageUrl = (id, width = 720) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=80`;
+    const grid = document.getElementById("news-grid");
+    const topStories = document.getElementById("top-stories");
+    const popularList = document.getElementById("popular-list");
+    const homeView = document.getElementById("home-view");
+    const articleView = document.getElementById("article-view");
+    const navLinks = document.getElementById("nav-links");
+    const searchInput = document.getElementById("search-input");
+    const pageSize = 6;
+    let activeCategory = "Barchasi";
+    let visibleCount = pageSize;
+    let searchTerm = "";
+
+    document.getElementById("today-date").textContent = new Intl.DateTimeFormat("uz-UZ", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date());
+
+    function cardMarkup(article) {
+      return `<article class="news-card">
+        <a class="card-image-link" href="#maqola/${article.id}" aria-label="${article.title}">
+          <img src="${imageUrl(article.image)}" alt="${article.alt}" loading="lazy">
+          <span class="image-tag">${article.category}</span>
+        </a>
+        <div class="card-meta"><span class="category">${article.category}</span><span>·</span><time datetime="${article.isoDate}">${article.date}</time></div>
+        <h3><a href="#maqola/${article.id}">${article.title}</a></h3>
+        <p>${article.summary}</p>
+      </article>`;
+    }
+
+    function renderStories() {
+      topStories.innerHTML = articles.slice(1, 4).map(article => `<article class="side-story">
+        <a href="#maqola/${article.id}"><img src="${imageUrl(article.image, 240)}" alt="${article.alt}" loading="lazy"></a>
+        <div><span class="category">${article.category}</span><h3><a href="#maqola/${article.id}">${article.title}</a></h3><time datetime="${article.isoDate}">${article.date}</time></div>
+      </article>`).join("");
+      popularList.innerHTML = [...articles].sort((a, b) => a.id.length - b.id.length).slice(0, 4).map(article => `<article class="popular-item"><div><h3><a href="#maqola/${article.id}">${article.title}</a></h3><time datetime="${article.isoDate}">${article.date}</time></div></article>`).join("");
+    }
+
+    function renderNews() {
+      const filtered = articles.filter(article => {
+        const categoryMatches = activeCategory === "Barchasi" || article.category === activeCategory;
+        const text = `${article.title} ${article.summary} ${article.category}`.toLocaleLowerCase("uz");
+        return categoryMatches && text.includes(searchTerm.toLocaleLowerCase("uz"));
+      });
+      document.getElementById("latest-title").textContent = searchTerm ? `Qidiruv: “${searchTerm}”` : activeCategory === "Barchasi" ? "So‘nggi yangiliklar" : activeCategory;
+      grid.innerHTML = filtered.length ? filtered.slice(0, visibleCount).map(cardMarkup).join("") : `<div class="empty-state"><h3>Yangilik topilmadi</h3><p>Boshqa so‘z bilan qidiring yoki bo‘limni o‘zgartiring.</p></div>`;
+      document.getElementById("load-more").hidden = filtered.length <= visibleCount;
+    }
+
+    function renderArticle(article) {
+      const related = articles.filter(item => item.id !== article.id).slice(0, 3);
+      document.getElementById("article-container").innerHTML = `<div class="article-breadcrumb"><a href="#">Bosh sahifa</a> &nbsp; / &nbsp; <a href="#kategoriya/${article.category}">${article.category}</a> &nbsp; / &nbsp; Maqola</div>
+        <div class="article-layout">
+          <article>
+            <header class="article-header">
+              <span class="category">${article.category}</span>
+              <h1>${article.title}</h1>
+              <p class="article-lead">${article.summary}</p>
+              <div class="article-byline"><span class="author-avatar">${article.author.split(" ").map(word => word[0]).slice(0, 2).join("")}</span><strong>${article.author}</strong><span>·</span><time datetime="${article.isoDate}">${article.date}</time><span>·</span><span>${article.read} o‘qish</span></div>
+            </header>
+            <img class="article-cover" src="${imageUrl(article.image, 1400)}" alt="${article.alt}">
+            <div class="article-copy">${article.paragraphs.map(paragraph => `<p>${paragraph}</p>`).join("")}<div class="sample-disclaimer"><strong>Demo material.</strong> Ushbu maqola va undagi ma’lumotlar namuna sifatida yaratilgan, real yangilik emas.</div><a class="back-link" href="#">← Bosh sahifaga qaytish</a></div>
+          </article>
+          <aside class="article-aside"><h2 class="sidebar-title">Boshqa yangiliklar</h2>${related.map(item => `<article class="popular-item"><div><h3><a href="#maqola/${item.id}">${item.title}</a></h3><time datetime="${item.isoDate}">${item.date}</time></div></article>`).join("")}</aside>
+        </div>`;
+    }
+
+    function closeMobileMenu() {
+      navLinks.classList.remove("open");
+      document.getElementById("nav-backdrop").classList.remove("open");
+      document.getElementById("menu-toggle").setAttribute("aria-expanded", "false");
+    }
+
+    function route() {
+      const hash = decodeURIComponent(location.hash.slice(1));
+      const articleId = hash.startsWith("maqola/") ? hash.slice(7) : "";
+      const article = articles.find(item => item.id === articleId);
+      if (article) {
+        homeView.hidden = true;
+        articleView.classList.add("visible");
+        renderArticle(article);
+      } else {
+        articleView.classList.remove("visible");
+        homeView.hidden = false;
+        const category = hash.startsWith("kategoriya/") ? hash.slice("kategoriya/".length) : "Barchasi";
+        activeCategory = ["O‘zbekiston", "Dunyo", "Sport", "Texnologiya", "Iqtisodiyot"].includes(category) ? category : "Barchasi";
+        navLinks.querySelectorAll("a").forEach(link => link.classList.toggle("active", link.dataset.category === activeCategory));
+        visibleCount = pageSize;
+        renderNews();
+      }
+      closeMobileMenu();
+      window.scrollTo(0, 0);
+    }
+
+    renderStories();
+    renderNews();
+    route();
+    window.addEventListener("hashchange", route);
+
+    document.getElementById("search-toggle").addEventListener("click", () => {
+      const panel = document.getElementById("search-panel");
+      const isOpen = panel.classList.toggle("open");
+      document.getElementById("search-toggle").setAttribute("aria-expanded", String(isOpen));
+      if (isOpen) searchInput.focus();
+      else { searchInput.value = ""; searchTerm = ""; renderNews(); }
+    });
+    document.getElementById("search-close").addEventListener("click", () => {
+      document.getElementById("search-panel").classList.remove("open");
+      document.getElementById("search-toggle").setAttribute("aria-expanded", "false");
+      searchInput.value = "";
+      searchTerm = "";
+      renderNews();
+    });
+    searchInput.addEventListener("input", event => { searchTerm = event.target.value.trim(); visibleCount = pageSize; renderNews(); });
+    document.getElementById("load-more").addEventListener("click", () => { visibleCount += pageSize; renderNews(); });
+    document.getElementById("menu-toggle").addEventListener("click", event => {
+      const isOpen = navLinks.classList.toggle("open");
+      document.getElementById("nav-backdrop").classList.toggle("open", isOpen);
+      event.currentTarget.setAttribute("aria-expanded", String(isOpen));
+    });
+    document.getElementById("nav-backdrop").addEventListener("click", closeMobileMenu);
+    navLinks.addEventListener("click", event => {
+      if (event.target.closest("a")) closeMobileMenu();
+    });
+    document.getElementById("newsletter-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const email = document.getElementById("newsletter-email");
+      document.getElementById("newsletter-status").textContent = "Rahmat! Bu demo forma — email manzilingiz saqlanmaydi.";
+      email.value = "";
+    });
+    document.querySelector(".view-all").addEventListener("click", event => {
+      event.preventDefault();
+      if (location.hash !== "#") location.hash = "";
+      activeCategory = "Barchasi";
+      searchTerm = "";
+      searchInput.value = "";
+      visibleCount = articles.length;
+      renderNews();
+    });
+  </script>
+</body>
+</html>
